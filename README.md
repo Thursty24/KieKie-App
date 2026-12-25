@@ -1,4 +1,9 @@
-<p align="center"><img src="images/logo.svg" width="420" alt="KieKie"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
+    <img src="images/logo.svg" width="420" alt="KieKie">
+  </picture>
+</p>
 
 <p align="center"><b>Your photo galleries, on your own server.</b></p>
 
