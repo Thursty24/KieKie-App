@@ -1,0 +1,26 @@
+# For any Docker server. Copy .env.example to .env, change the values in it, and run:
+#   docker compose up -d
+services:
+  kiekie:
+    image: ghcr.io/thursty24/kiekie:${VERSION:-latest}
+    container_name: kiekie
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "${PORT:-9284}:9284"
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      CONCURRENCY: ${CONCURRENCY:-}
+    volumes:
+      # Your original photos, in normal year/month folders. KieKie never changes a file
+      # once it is here. Back this folder up.
+      - ${PHOTOS:?Set PHOTOS in the .env file to the folder for your original photos}:/photos
+      # The database and its backups. Keep this on a local disk: SQLite is not safe on a
+      # network share. Back this folder up.
+      - ${CONFIG:-./data/config}:/config
+      # Smaller copies for the web. Safe to delete: "kiekie rebuild" makes them again.
+      - ${CACHE:-./data/cache}:/cache
+      # Optional: a folder to import from, read-only so KieKie can never change it.
+      # - /path/to/photos-to-import:/import:ro

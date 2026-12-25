@@ -1,0 +1,70 @@
+# For ZimaOS and CasaOS: App Store, Install a customized app, Import, and paste this file.
+# Before installing, change /path/to/kiekie-photos to the folder for your original photos,
+# for example /DATA/Gallery/KieKie. KieKie copies photos in and never changes them.
+# Then open http://<your Zima's address>:9284
+name: kiekie
+services:
+  kiekie:
+    image: ghcr.io/thursty24/kiekie:latest
+    container_name: kiekie
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - target: 9284
+        published: "9284"     # change this to use another port
+        protocol: tcp
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      # Only for access through a reverse proxy: its address, or a range such as 172.18.0.0/16.
+      TRUST_PROXY: ""
+      # Photos processed at once during an import. Empty = CPU cores minus one.
+      CONCURRENCY: ""
+    volumes:
+      # Your original photos, in normal year/month folders you can see in Files.
+      - /path/to/kiekie-photos:/photos
+      # Database and backups.
+      - /DATA/AppData/kiekie/config:/config
+      # Smaller copies for the web. Safe to delete: they are made again.
+      - /DATA/AppData/kiekie/cache:/cache
+      # Optional: import from anywhere on your Zima, read-only so KieKie can never change it.
+      # Remove the # below, then run:  docker exec -it kiekie kiekie import /import/<folder>
+      # - /DATA:/import:ro
+    x-casaos:
+      ports:
+        - container: "9284"
+          description:
+            en_us: Web app
+      volumes:
+        - container: /photos
+          description:
+            en_us: Original photos
+        - container: /config
+          description:
+            en_us: Database and backups
+        - container: /cache
+          description:
+            en_us: Smaller copies for the web (safe to delete)
+
+x-casaos:
+  id: za.co.tazger.kiekie
+  main: kiekie
+  index: /
+  port_map: "9284"
+  scheme: http
+  icon: https://raw.githubusercontent.com/Thursty24/KieKie-App/main/zimaos/icon.png
+  title:
+    en_US: KieKie
+    en_us: KieKie
+  tagline:
+    en_US: Your photo galleries, on your own server.
+    en_us: Your photo galleries, on your own server.
+  description:
+    en_US: Self-hosted photo gallery and delivery for photographers. Albums, private client links and gallery codes, client accounts, watermarks, downloads and a public portfolio, all in your own brand, with your originals kept safe on your Zima.
+    en_us: Self-hosted photo gallery and delivery for photographers. Albums, private client links and gallery codes, client accounts, watermarks, downloads and a public portfolio, all in your own brand, with your originals kept safe on your Zima.
+  author: TAZGER
+  developer: TAZGER
+  category: Gallery
+  architectures:
+    - amd64
+  version: "0.1.0"
