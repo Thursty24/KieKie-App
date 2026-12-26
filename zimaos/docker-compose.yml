@@ -67,4 +67,4 @@ x-casaos:
   category: Gallery
   architectures:
     - amd64
-  version: "0.1.1"
+  version: "0.1.2"
