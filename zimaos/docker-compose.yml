@@ -54,8 +54,8 @@ x-casaos:
   scheme: http
   icon: https://raw.githubusercontent.com/Thursty24/KieKie-App/main/zimaos/icon.png
   title:
-    en_US: KieKie
-    en_us: KieKie
+    en_US: KieKie Studio
+    en_us: KieKie Studio
   tagline:
     en_US: Your photo galleries, on your own server.
     en_us: Your photo galleries, on your own server.
@@ -67,4 +67,4 @@ x-casaos:
   category: Gallery
   architectures:
     - amd64
-  version: "0.1.2"
+  version: "0.1.3"

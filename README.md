@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
-    <img src="images/logo.svg" width="420" alt="KieKie">
+    <img src="images/logo.svg" width="420" alt="KieKie Studio">
   </picture>
 </p>
 
@@ -9,7 +9,7 @@
 
 You've finished the edit. Now the photos need to get to the client: a private link, a download that works, and a gallery that looks like *your* studio, not someone else's platform. And once they've downloaded everything, you'd rather not keep paying to store it.
 
-KieKie is a photo gallery and delivery server for photographers. It runs on your own server, such as a ZimaOS box, in any browser. There's no subscription, no upload limit set by someone else, and your clients' photos never leave your hands.
+KieKie Studio is a photo gallery and delivery server for photographers. It runs on your own server, such as a ZimaOS box, in any browser. There's no subscription, no upload limit set by someone else, and your clients' photos never leave your hands.
 
 [Install on ZimaOS](#install-on-zimaos-or-casaos) · [Install on another Docker server](#install-on-another-docker-server) · [Using it away from home](#using-it-away-from-home)
 
@@ -48,7 +48,7 @@ KieKie is a photo gallery and delivery server for photographers. It runs on your
 - Your studio name, logo and colour on every page clients see. The buttons follow your colour
 - A logo for light backgrounds and your own browser-tab icon
 - A home page with your logo over a slow slideshow of your own photos, a gallery-code box and Log in
-- A small "Powered by KieKie" line only if you switch it on
+- A small "Powered by KieKie Studio" line only if you switch it on
 
 <p align="center"><img src="images/studio.png" width="760" alt="Studio settings with a live watermark preview"></p>
 
@@ -93,9 +93,9 @@ Open `http://<server address>:9284` and create the owner account.
 
 ## Using it away from home
 
-Client links only work for clients if KieKie can be reached from the internet. Put it behind a reverse proxy with HTTPS (such as Nginx Proxy Manager, Caddy or a Cloudflare Tunnel), and set `TRUST_PROXY` to the proxy's address so KieKie sees your visitors' real addresses.
+Client links only work for clients if KieKie Studio can be reached from the internet. Put it behind a reverse proxy with HTTPS (such as Nginx Proxy Manager, Caddy or a Cloudflare Tunnel), and set `TRUST_PROXY` to the proxy's address so KieKie sees your visitors' real addresses.
 
-To use your own domain for the portfolio, point that domain at KieKie in the same reverse proxy.
+To use your own domain for the portfolio, point that domain at KieKie Studio in the same reverse proxy.
 
 ## Backups
 
@@ -113,4 +113,4 @@ Your photos, albums and settings stay as they are.
 
 ## Licence
 
-KieKie is free to use, for yourself or your photography business. See [LICENSE](LICENSE). Made by TAZGER.
+KieKie Studio is free to use, for yourself or your photography business. See [LICENSE](LICENSE). Made by TAZGER.
